@@ -1,0 +1,32 @@
+<main>
+  <h1>Список справ</h1>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <form (ngSubmit)="add()">
+    <input name="newTitle" [(ngModel)]="newTitle" placeholder="Нова справа" />
+    <button type="submit">Додати</button>
+  </form>
+
+  <ul>
+    @for (todo of todos(); track todo.id) {
+      <li>
+        <input type="checkbox" [checked]="todo.isCompleted" (change)="toggle(todo)" />
+
+        @if (editingId() === todo.id) {
+          <input class="title" [(ngModel)]="editTitle" (keyup.enter)="saveEdit(todo)" />
+          <button (click)="saveEdit(todo)">Зберегти</button>
+        } @else {
+          <span class="title" [class.done]="todo.isCompleted">{{ todo.title }}</span>
+          <button (click)="startEdit(todo)">Змінити</button>
+        }
+
+        <button (click)="remove(todo.id)">Видалити</button>
+      </li>
+    } @empty {
+      <li>Поки що порожньо</li>
+    }
+  </ul>
+</main>

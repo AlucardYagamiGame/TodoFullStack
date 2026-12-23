@@ -1,0 +1,40 @@
+main {
+  max-width: 520px;
+  margin: 40px auto;
+  font-family: system-ui, sans-serif;
+}
+
+form,
+li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+input:not([type='checkbox']),
+.title {
+  flex: 1;
+}
+
+input,
+button {
+  padding: 6px 10px;
+}
+
+ul {
+  padding: 0;
+
+  li {
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+  }
+}
+
+.done {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.error {
+  color: #c00;
+}
